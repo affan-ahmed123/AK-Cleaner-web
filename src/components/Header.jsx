@@ -65,7 +65,7 @@ export default function Header({
       <a
         className="brand"
         href="#home"
-        aria-label="AK Cleaners home"
+        aria-label="AK Cleaner home"
         onClick={() => setActiveHash("#home")}
       >
         <motion.span
@@ -75,7 +75,7 @@ export default function Header({
           AK<small>✦</small>
         </motion.span>
         <span className="brand-word">
-          AK CLEANERS<small>FRESHNESS YOU CAN TRUST</small>
+          AK CLEANER<small>FRESHNESS YOU CAN TRUST</small>
         </span>
       </a>
 

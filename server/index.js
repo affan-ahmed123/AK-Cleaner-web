@@ -47,7 +47,7 @@ const SEED_REVIEWS = [
     rating: 5,
     city: "Karachi",
     comment:
-      "Love the handy 500ml Dishwash bottle—rich formula so just a drop goes a long way. AK Cleaners has become our household go-to.",
+      "Love the handy 500ml Dishwash bottle—rich formula so just a drop goes a long way. AK Cleaner has become our household go-to.",
     verified: true,
   },
 ];
@@ -154,6 +154,6 @@ app.post("/api/reviews", async (req, res) => {
 
 connectDatabase().finally(() => {
   app.listen(PORT, () => {
-    console.log(`AK Cleaners Reviews API running on http://localhost:${PORT}`);
+    console.log(`AK Cleaner Reviews API running on http://localhost:${PORT}`);
   });
 });

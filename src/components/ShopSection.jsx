@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   PRODUCTS,
@@ -15,6 +16,10 @@ export default function ShopSection({
   onAddToCart,
   onQuickView,
 }) {
+  const [selectedVariants, setSelectedVariants] = useState({
+    "handwash-500": "Green",
+  });
+
   const normalizedQuery = searchQuery.toLowerCase().trim();
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
@@ -22,6 +27,11 @@ export default function ShopSection({
     const matchesSearch = product.name.toLowerCase().includes(normalizedQuery);
     return matchesCategory && matchesSearch;
   });
+
+  function getSelectedVariant(product) {
+    if (!product.variants?.length) return null;
+    return selectedVariants[product.id] || product.variants[0].id;
+  }
 
   return (
     <section className="shop-section section-wrap" id="shop">
@@ -41,7 +51,7 @@ export default function ShopSection({
           </h2>
         </div>
         <p className="section-description">
-          Explore the current AK Cleaners range. Choose a size, check the price
+          Explore the current AK Cleaner range. Choose a size, check the price
           and add your favourites to your bag.
         </p>
       </motion.div>
@@ -77,59 +87,100 @@ export default function ShopSection({
 
       <motion.div layout className="product-grid" id="productGrid">
         <AnimatePresence mode="popLayout">
-          {filteredProducts.map((product) => (
-            <motion.article
-              layout
-              key={product.id}
-              className="product-card"
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.12 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.35 }}
-              whileHover={{ y: -6, scale: 1.012 }}
-            >
-              <div className="product-visual">
-                <span className="product-tag">{product.tag}</span>
-                <button
-                  type="button"
-                  className="quick-view"
-                  onClick={() => onQuickView(product)}
-                >
-                  Quick view ↗
-                </button>
-                <img src={product.image} alt={product.alt} />
-              </div>
+          {filteredProducts.map((product) => {
+            const activeVariant = getSelectedVariant(product);
+            const cartItemId = activeVariant
+              ? `${product.id}__${activeVariant}`
+              : product.id;
+            const whatsappMsg = activeVariant
+              ? `${product.whatsappText} (${activeVariant})`
+              : product.whatsappText;
 
-              <div className="product-meta">
-                <div>
-                  <p className="product-type">{product.typeLabel}</p>
-                  <h3>
-                    {product.title} <span>{product.size}</span>
-                  </h3>
+            return (
+              <motion.article
+                layout
+                key={product.id}
+                className="product-card"
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.12 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.35 }}
+                whileHover={{ y: -6, scale: 1.012 }}
+              >
+                <div className="product-visual">
+                  <span className="product-tag">{product.tag}</span>
+                  <button
+                    type="button"
+                    className="quick-view"
+                    onClick={() => onQuickView(product)}
+                  >
+                    Quick view ↗
+                  </button>
+                  <img src={product.image} alt={product.alt} />
                 </div>
-                <strong>{formatMoney(product.price)}</strong>
-              </div>
 
-              <div className="product-actions">
-                <motion.button
-                  whileTap={{ scale: 0.92 }}
-                  type="button"
-                  className="add-button"
-                  onClick={() => onAddToCart(product.id)}
-                >
-                  Add to bag <span>＋</span>
-                </motion.button>
-                <a
-                  href={buildWhatsAppUrl(product.whatsappText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ask on WhatsApp ↗
-                </a>
-              </div>
-            </motion.article>
-          ))}
+                <div className="product-meta">
+                  <div>
+                    <p className="product-type">{product.typeLabel}</p>
+                    <h3>
+                      {product.title} <span>{product.size}</span>
+                    </h3>
+                  </div>
+                  <strong>{formatMoney(product.price)}</strong>
+                </div>
+
+                {product.variants && (
+                  <div
+                    className="variant-picker"
+                    role="group"
+                    aria-label="Choose variant"
+                  >
+                    <span className="variant-label">Color:</span>
+                    <div className="variant-options">
+                      {product.variants.map((variant) => (
+                        <button
+                          key={variant.id}
+                          type="button"
+                          className={`variant-btn${activeVariant === variant.id ? " active" : ""}`}
+                          onClick={() =>
+                            setSelectedVariants((prev) => ({
+                              ...prev,
+                              [product.id]: variant.id,
+                            }))
+                          }
+                        >
+                          <i
+                            className="variant-dot"
+                            style={{ backgroundColor: variant.color }}
+                          />
+                          {variant.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="product-actions">
+                  <motion.button
+                    whileTap={{ scale: 0.92 }}
+                    type="button"
+                    className="add-button"
+                    onClick={() => onAddToCart(cartItemId)}
+                  >
+                    Add to bag <span>＋</span>
+                  </motion.button>
+                  <a
+                    href={buildWhatsAppUrl(whatsappMsg)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ask on WhatsApp ↗
+                  </a>
+                </div>
+              </motion.article>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
 

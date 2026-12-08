@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  PRODUCTS,
   buildWhatsAppUrl,
   formatMoney,
   generateOrderId,
+  getCartProduct,
 } from "../data/products";
-
-const productMap = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
 
 const STEPS = [
   { id: "bag", label: "1. Bag" },
@@ -76,7 +74,7 @@ export default function CartDrawer({
 
     return [
       "================================",
-      "*AK CLEANERS — OFFICIAL ORDER SLIP*",
+      "*AK CLEANER — OFFICIAL ORDER SLIP*",
       "================================",
       `*Order ID:* ${record.orderId}`,
       `*Date:* ${record.dateFormatted}`,
@@ -111,7 +109,7 @@ export default function CartDrawer({
     }
 
     const items = entries.map(([id, qty]) => {
-      const product = productMap[id];
+      const product = getCartProduct(id);
       return {
         id,
         name: product.name,
@@ -149,7 +147,7 @@ export default function CartDrawer({
 
   function handleTrackReceiptOnWhatsApp() {
     if (!lastReceipt) return;
-    const msg = `Hello AK Cleaners! Please share the tracking & delivery status for my order:\n• Order ID: ${lastReceipt.orderId}\n• Name: ${lastReceipt.customerName}\n• Phone: ${lastReceipt.customerPhone}`;
+    const msg = `Hello AK Cleaner! Please share the tracking & delivery status for my order:\n• Order ID: ${lastReceipt.orderId}\n• Name: ${lastReceipt.customerName}\n• Phone: ${lastReceipt.customerPhone}`;
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
   }
 
@@ -222,7 +220,8 @@ export default function CartDrawer({
                   {entries.length > 0 ? (
                     <AnimatePresence initial={false}>
                       {entries.map(([id, qty]) => {
-                        const product = productMap[id];
+                        const product = getCartProduct(id);
+                        if (!product) return null;
                         return (
                           <motion.div
                             layout
@@ -291,7 +290,7 @@ export default function CartDrawer({
                       </h3>
                       <p>
                         {emptyNotice
-                          ? "Pick an AK Cleaners essential before creating your WhatsApp order slip."
+                          ? "Pick an AK Cleaner essential before creating your WhatsApp order slip."
                           : "Your bag is waiting for a little freshness. Explore our everyday essentials."}
                       </p>
                       <a
@@ -378,7 +377,8 @@ export default function CartDrawer({
                   <div className="slip-items-preview">
                     <h4>ORDER SLIP SUMMARY</h4>
                     {entries.map(([id, qty]) => {
-                      const p = productMap[id];
+                      const p = getCartProduct(id);
+                      if (!p) return null;
                       return (
                         <div key={id} className="slip-line">
                           <span>

@@ -238,7 +238,7 @@ export default function ReviewsSection() {
           <p className="eyebrow">SHARE YOUR EXPERIENCE</p>
           <h3>Write a Review</h3>
           <p>
-            Tried AK Cleaners at home? Leave your feedback below—stored via
+            Tried AK Cleaner at home? Leave your feedback below—stored via
             MongoDB Atlas.
           </p>
 
@@ -322,7 +322,7 @@ export default function ReviewsSection() {
               <textarea
                 id="reviewComment"
                 rows={3}
-                placeholder="Share how AK Cleaners worked for your home..."
+                placeholder="Share how AK Cleaner worked for your home..."
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 required

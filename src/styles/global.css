@@ -1192,6 +1192,70 @@ button {
   border-radius: 8px;
 }
 
+.variant-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 12px;
+  flex-wrap: wrap;
+}
+
+.modal-variant-picker {
+  padding: 0 0 14px;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.variant-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.variant-options {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.variant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--sage-50);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+
+.variant-btn:hover {
+  border-color: var(--emerald-800);
+  background: #fff;
+}
+
+.variant-btn.active {
+  background: var(--emerald-900);
+  color: #fff;
+  border-color: var(--emerald-900);
+  box-shadow: 0 4px 12px rgba(16, 59, 46, 0.18);
+}
+
+.variant-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
 .product-actions {
   border-top: 1px solid #edf0e9;
   padding: 11px 8px 5px;
@@ -3048,6 +3112,21 @@ button {
     display: inline;
     margin-left: 3px;
     font-size: 9px;
+  }
+
+  .variant-picker {
+    padding: 0 4px 8px;
+    gap: 5px;
+  }
+
+  .variant-label {
+    font-size: 8.5px;
+  }
+
+  .variant-btn {
+    padding: 4px 8px;
+    font-size: 9px;
+    gap: 4px;
   }
 
   .product-actions {

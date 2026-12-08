@@ -1,4 +1,4 @@
-AK CLEANERS REACT STORE
+AK CLEANER REACT STORE
 -----------------------
 Converted to React.js with Vite, Framer Motion animations, WhatsApp Order Slip & Tracking, and MongoDB Atlas Reviews API.
 

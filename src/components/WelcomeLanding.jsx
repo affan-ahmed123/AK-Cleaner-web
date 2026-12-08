@@ -34,7 +34,7 @@ export default function WelcomeLanding({ onEnter }) {
 
   const statusText =
     progress < 35
-      ? "Welcome to AK Cleaners..."
+      ? "Welcome to AK Cleaner..."
       : progress < 75
         ? "Preparing fresh home-care essentials..."
         : progress < 100
@@ -44,7 +44,7 @@ export default function WelcomeLanding({ onEnter }) {
   return (
     <motion.section
       className="welcome-landing"
-      aria-label="Welcome to AK Cleaners"
+      aria-label="Welcome to AK Cleaner"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 0.98, y: -20 }}
@@ -69,7 +69,7 @@ export default function WelcomeLanding({ onEnter }) {
           <p className="welcome-eyebrow">WELCOME TO</p>
 
           <h1 className="welcome-title">
-            AK <em>CLEANERS</em>
+            AK <em>CLEANER</em>
           </h1>
 
           <p className="welcome-subtitle">

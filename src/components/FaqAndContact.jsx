@@ -88,7 +88,7 @@ export default function FaqAndContact() {
             <br />
             your next <em>clean?</em>
           </h2>
-          <p>Talk to AK Cleaners for product information, prices and orders.</p>
+          <p>Talk to AK Cleaner for product information, prices and orders.</p>
         </motion.div>
 
         <motion.div
@@ -99,7 +99,7 @@ export default function FaqAndContact() {
           whileHover={{ y: -5, scale: 1.01 }}
           transition={{ duration: 0.35 }}
         >
-          <span>CONTACT AK CLEANERS</span>
+          <span>CONTACT AK CLEANER</span>
           <a href="tel:+923232370657">+92 323 2370657</a>
           <a href="tel:+923233233644">+92 323 3233644</a>
           <motion.a
@@ -123,7 +123,7 @@ export default function FaqAndContact() {
                 AK<small>✦</small>
               </span>
               <span className="brand-word">
-                AK CLEANERS<small>FRESHNESS YOU CAN TRUST</small>
+                AK CLEANER<small>FRESHNESS YOU CAN TRUST</small>
               </span>
             </a>
             <p className="footer-tagline">
@@ -166,7 +166,7 @@ export default function FaqAndContact() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {currentYear} AK CLEANERS. All rights reserved.</span>
+          <span>© {currentYear} AK CLEANER. All rights reserved.</span>
           <span>MADE FOR FRESHER EVERYDAYS.</span>
           <a className="back-top" href="#home">
             Back to top ↑

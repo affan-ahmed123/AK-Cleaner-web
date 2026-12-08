@@ -22,7 +22,7 @@ export default function TrackOrderModal({ isOpen, onClose, recentOrders }) {
     );
 
     const lines = [
-      "Hello AK Cleaners! I would like to track my order status:",
+      "Hello AK Cleaner! I would like to track my order status:",
       `• Order ID: ${trimmedId}`,
       matchedOrder
         ? `• Customer: ${matchedOrder.customerName}`
@@ -86,7 +86,7 @@ export default function TrackOrderModal({ isOpen, onClose, recentOrders }) {
                 margin: "0 0 16px",
               }}
             >
-              Enter your AK Cleaners Order ID or pick a recent order slip below
+              Enter your AK Cleaner Order ID or pick a recent order slip below
               to get an instant status update on WhatsApp.
             </p>
 

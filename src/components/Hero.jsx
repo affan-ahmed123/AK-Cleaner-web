@@ -6,6 +6,7 @@ const HERO_SLIDES = [
   PRODUCTS[1], // Dishwash 1000ml
   PRODUCTS[2], // Mop Cleaner 1000ml
   PRODUCTS[4], // Restroom Cleaner 1000ml
+  PRODUCTS[5], // Hand Wash 500ml
   PRODUCTS[0], // Dishwash 500ml
   PRODUCTS[3], // Restroom Cleaner 500ml
 ];
@@ -71,7 +72,7 @@ export default function Hero() {
               Explore the collection <span>↗</span>
             </motion.a>
             <a className="under-link" href="#story">
-              Discover AK Cleaners
+              Discover AK Cleaner
             </a>
           </motion.div>
           <motion.div className="hero-caption" variants={itemVariants}>
@@ -164,12 +165,12 @@ export default function Hero() {
         >
           <span>
             FRESH SPACES <b>✳</b> SIMPLE ROUTINES <b>✳</b> EVERYDAY CARE{" "}
-            <b>✳</b> AK CLEANERS <b>✳</b> WHATSAPP ORDER SLIP <b>✳</b> LIVE
+            <b>✳</b> AK CLEANER <b>✳</b> WHATSAPP ORDER SLIP <b>✳</b> LIVE
             ORDER TRACKING <b>✳</b>
           </span>
           <span aria-hidden="true">
             FRESH SPACES <b>✳</b> SIMPLE ROUTINES <b>✳</b> EVERYDAY CARE{" "}
-            <b>✳</b> AK CLEANERS <b>✳</b> WHATSAPP ORDER SLIP <b>✳</b> LIVE
+            <b>✳</b> AK CLEANER <b>✳</b> WHATSAPP ORDER SLIP <b>✳</b> LIVE
             ORDER TRACKING <b>✳</b>
           </span>
         </motion.div>

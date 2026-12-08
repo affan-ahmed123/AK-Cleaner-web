@@ -8,12 +8,12 @@ export const PRODUCTS = [
     size: "500ml",
     category: "kitchen",
     tag: "KITCHEN CARE",
-    typeLabel: "AK CLEANERS / DISHWASH",
+    typeLabel: "AK CLEANER / DISHWASH",
     price: 250,
     image: "/images/dishwash-500ml.jpg",
-    alt: "AK Cleaners Dishwash 500ml",
-    desc: "AK Cleaners Dishwash in a handy 500ml size.",
-    whatsappText: "I would like AK Cleaners Dishwash 500ml",
+    alt: "AK Cleaner Dishwash 500ml",
+    desc: "AK Cleaner Dishwash in a handy 500ml size.",
+    whatsappText: "I would like AK Cleaner Dishwash 500ml",
   },
   {
     id: "dishwash-1000",
@@ -22,12 +22,12 @@ export const PRODUCTS = [
     size: "1000ml",
     category: "kitchen",
     tag: "KITCHEN CARE",
-    typeLabel: "AK CLEANERS / DISHWASH",
+    typeLabel: "AK CLEANER / DISHWASH",
     price: 450,
     image: "/images/dishwash-1000ml.jpg",
-    alt: "AK Cleaners Dishwash 1000ml",
-    desc: "AK Cleaners Dishwash in a larger 1000ml size.",
-    whatsappText: "I would like AK Cleaners Dishwash 1000ml",
+    alt: "AK Cleaner Dishwash 1000ml",
+    desc: "AK Cleaner Dishwash in a larger 1000ml size.",
+    whatsappText: "I would like AK Cleaner Dishwash 1000ml",
   },
   {
     id: "mop-1000",
@@ -36,12 +36,12 @@ export const PRODUCTS = [
     size: "1000ml",
     category: "floor",
     tag: "FLOOR CARE",
-    typeLabel: "AK CLEANERS / FLOOR CARE",
+    typeLabel: "AK CLEANER / FLOOR CARE",
     price: 350,
     image: "/images/mop-cleaner-1000ml.jpg",
-    alt: "AK Cleaners Mop Cleaner 1000ml",
-    desc: "AK Cleaners Mop Cleaner in a 1000ml size.",
-    whatsappText: "I would like AK Cleaners Mop Cleaner 1000ml",
+    alt: "AK Cleaner Mop Cleaner 1000ml",
+    desc: "AK Cleaner Mop Cleaner in a 1000ml size.",
+    whatsappText: "I would like AK Cleaner Mop Cleaner 1000ml",
   },
   {
     id: "restroom-500",
@@ -50,12 +50,12 @@ export const PRODUCTS = [
     size: "500ml",
     category: "bathroom",
     tag: "BATHROOM CARE",
-    typeLabel: "AK CLEANERS / RESTROOM",
+    typeLabel: "AK CLEANER / RESTROOM",
     price: 250,
     image: "/images/restroom-cleaner-500ml.jpg",
-    alt: "AK Cleaners Restroom Cleaner 500ml",
-    desc: "AK Cleaners Restroom Cleaner in a handy 500ml size.",
-    whatsappText: "I would like AK Cleaners Restroom Cleaner 500ml",
+    alt: "AK Cleaner Restroom Cleaner 500ml",
+    desc: "AK Cleaner Restroom Cleaner in a handy 500ml size.",
+    whatsappText: "I would like AK Cleaner Restroom Cleaner 500ml",
   },
   {
     id: "restroom-1000",
@@ -64,17 +64,35 @@ export const PRODUCTS = [
     size: "1000ml",
     category: "bathroom",
     tag: "BATHROOM CARE",
-    typeLabel: "AK CLEANERS / RESTROOM",
+    typeLabel: "AK CLEANER / RESTROOM",
     price: 450,
     image: "/images/restroom-cleaner-1000ml.jpg",
-    alt: "AK Cleaners Restroom Cleaner 1000ml",
-    desc: "AK Cleaners Restroom Cleaner in a larger 1000ml size.",
-    whatsappText: "I would like AK Cleaners Restroom Cleaner 1000ml",
+    alt: "AK Cleaner Restroom Cleaner 1000ml",
+    desc: "AK Cleaner Restroom Cleaner in a larger 1000ml size.",
+    whatsappText: "I would like AK Cleaner Restroom Cleaner 1000ml",
+  },
+  {
+    id: "handwash-500",
+    name: "Hand Wash 500ml",
+    title: "Hand Wash",
+    size: "500ml",
+    category: "bathroom",
+    tag: "HAND CARE",
+    typeLabel: "AK CLEANER / HAND WASH",
+    price: 300,
+    image: "/images/handwash-500ml.jpg",
+    alt: "AK Cleaner Antibacterial Hand Wash 500ml Pearl Pink and Green Apple",
+    desc: "AK Cleaner Antibacterial Hand Wash (Soft & Gentle) in 500ml — choose Green Apple or Pearl Pink.",
+    whatsappText: "I would like AK Cleaner Hand Wash 500ml",
+    variants: [
+      { id: "Green", label: "Green", color: "#2ea353" },
+      { id: "Pink", label: "Pink", color: "#e84a90" },
+    ],
   },
 ];
 
 export const FILTERS = [
-  { id: "all", label: "All products", count: "05" },
+  { id: "all", label: "All products", count: "06" },
   { id: "kitchen", label: "Kitchen" },
   { id: "bathroom", label: "Bathroom" },
   { id: "floor", label: "Floor care" },
@@ -150,7 +168,7 @@ export const FAQS = [
   {
     question: "Are the listed prices final?",
     answer:
-      "The website displays the prices provided for this collection. Please confirm current price and availability with AK Cleaners before placing an order.",
+      "The website displays the prices provided for this collection. Please confirm current price and availability with AK Cleaner before placing an order.",
   },
   {
     question: "Can I ask about a product first?",
@@ -200,7 +218,7 @@ export const INITIAL_REVIEWS = [
     rating: 5,
     city: "Karachi",
     comment:
-      "Love the handy 500ml Dishwash bottle—rich formula so just a drop goes a long way. AK Cleaners has become our household go-to.",
+      "Love the handy 500ml Dishwash bottle—rich formula so just a drop goes a long way. AK Cleaner has become our household go-to.",
     verified: true,
     createdAt: "2026-12-03T16:45:00.000Z",
   },
@@ -217,4 +235,13 @@ export function buildWhatsAppUrl(text) {
 export function generateOrderId() {
   const randomDigits = Math.floor(1000 + Math.random() * 9000);
   return `AK-2026-${randomDigits}`;
+}
+
+export function getCartProduct(cartKey) {
+  const [baseId, variant] = String(cartKey).split("__");
+  const product = PRODUCTS.find((p) => p.id === baseId);
+  if (!product) return null;
+  return variant
+    ? { ...product, name: `${product.name} (${variant})`, variant }
+    : product;
 }

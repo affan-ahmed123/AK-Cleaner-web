@@ -11,9 +11,8 @@ import FaqAndContact from "./components/FaqAndContact";
 import CartDrawer from "./components/CartDrawer";
 import QuickViewModal from "./components/QuickViewModal";
 import TrackOrderModal from "./components/TrackOrderModal";
-import { PRODUCTS } from "./data/products";
+import { getCartProduct } from "./data/products";
 
-const productMap = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
 const ORDERS_STORAGE_KEY = "ak_cleaners_orders";
 
 export default function App() {
@@ -44,7 +43,7 @@ export default function App() {
   const cartSubtotal = useMemo(
     () =>
       Object.entries(cart).reduce(
-        (sum, [id, qty]) => sum + (productMap[id]?.price || 0) * qty,
+        (sum, [id, qty]) => sum + (getCartProduct(id)?.price || 0) * qty,
         0
       ),
     [cart]
